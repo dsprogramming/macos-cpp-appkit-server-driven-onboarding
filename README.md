@@ -3,7 +3,7 @@
 A native Mac client of RouteReady, a server-driven onboarding flow for independent couriers.
 The screens are AppKit in Objective-C++, and the product rules will live in a portable C++23 core.
 
-**Status:** the app has an empty window, and the core builds with exact decimals and passing tests.
+**Status:** the app has an empty window; it links the core, which builds with exact decimals and passing tests.
 The repository holds the app, the beginning of the core, a copy of the contract and of nlohmann/json, and the complete design; [docs/PLAN.md](docs/PLAN.md) says what comes next.
 
 ## The idea
