@@ -27,7 +27,7 @@ The order was chosen by the owner in December 2026: one platform after another g
 | 3 | **macOS** | This one | Block 1 is next |
 | 4 | Backend | Not made yet | Gives the flow, judges a plan, and stores it once |
 | 5 | Android and the web | [Android](https://github.com/dsprogramming/kotlin-compose-server-driven-onboarding-maestro), [web](https://github.com/dsprogramming/typescript-server-driven-onboarding-playwright) | On version 1 of the flow |
-| 6 | Appium for iOS and Android | [appium-mobile-multiplatform-e2e](https://github.com/dsprogramming/appium-mobile-multiplatform-e2e) | Tests the old stable releases |
+| 6 | Appium for iOS and Android | [appium-multiplatform-e2e](https://github.com/dsprogramming/appium-multiplatform-e2e) | Tests the old stable releases |
 | 7 | Windows and Linux on this core | Not made yet | An idea |
 
 The scripts and the rules of work come from the [Mobile Team Handbook](https://github.com/dsprogramming/mobile-team-handbook), release `v0.9.0`.
