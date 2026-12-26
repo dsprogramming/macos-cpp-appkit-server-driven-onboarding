@@ -2,10 +2,30 @@
 
 These are the rules for any coding agent working in this repository.
 
+## Start here
+
+1. [docs/PLAN.md](docs/PLAN.md), sections 1 and 2: what exists and what the next step is.
+2. The document of the part you change, from the table below.
+3. `git status` and `git log`: when they disagree with the plan, the repository is right and the plan is corrected.
+
+| Before you change | Read |
+|---|---|
+| Behavior or a text | [docs/PRODUCT.md](docs/PRODUCT.md) |
+| The core | [docs/CORE.md](docs/CORE.md) |
+| Any code: where a file goes, its name, and the style | [docs/CODE.md](docs/CODE.md) |
+| The boundary, a target, or a folder | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |
+| A screen, the menu, or the keyboard | [docs/DESIGN.md](docs/DESIGN.md) |
+| A test | [docs/TESTING.md](docs/TESTING.md) |
+| CI, signing, or a release | [docs/DELIVERY.md](docs/DELIVERY.md) |
+| Anything already decided | [docs/DECISIONS.md](docs/DECISIONS.md) |
+
 ## Process
 
 - Code, comments, documents, and commit messages are written in English.
-- Read [docs/PLAN.md](docs/PLAN.md) before a non-trivial choice, and record a new decision there.
+- Read [docs/DECISIONS.md](docs/DECISIONS.md) before a non-trivial choice, and record a new decision there.
+- A change of behavior and the change of its document are one commit; a finished step changes sections 1 and 2 of the plan.
+- One sentence stands on one line, in documents, comments, and commit messages.
+- Say what was not checked; a planned script or test is not described as an existing one.
 - Never read or commit secrets, keys, or signing material, and use synthetic test data only.
 - Never run `git commit` or `git push`; show the person a ready command instead.
 - Commit messages contain no AI attribution or co-author footer.
@@ -29,6 +49,10 @@ These are the rules for any coding agent working in this repository.
 - The core is portable C++23: it contains no AppKit, no Foundation, and no names that belong to macOS.
 - The app contains no product rules; it shows what the core says and passes the person's actions back.
 - Values cross the boundary by value, so no Objective-C object holds a pointer into the core.
+- The core does no input or output and has no texts for people; it returns a `Screen` and effects.
+- JSON is included only inside `Core/src/json`, and no other third-party library is added without a decision.
+- `Session` is the view model of the whole flow: do not add a view model, a presenter, or a use case class.
+- A colour, a font, or a distance of a screen comes from `Style`.
 
 ## Code
 

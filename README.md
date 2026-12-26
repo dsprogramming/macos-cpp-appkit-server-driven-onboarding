@@ -3,8 +3,31 @@
 A native Mac client of RouteReady, a server-driven onboarding flow for independent couriers.
 The screens are AppKit in Objective-C++, and the product rules will live in a portable C++23 core.
 
-**Status:** the repository holds an app with an empty window and a copy of the contract.
-[docs/PLAN.md](docs/PLAN.md) has the decisions and the order of work.
+**Status:** designed, not built yet.
+The repository holds an app with an empty window, a copy of the contract, and the complete design; [docs/PLAN.md](docs/PLAN.md) says what comes next.
+
+## The idea
+
+A server decides what a courier is asked, in which words, in which order, and under which condition.
+The app knows five types of steps and never a particular question, so a new question needs no new app.
+
+```mermaid
+flowchart LR
+    flow[Flow, a JSON document] --> core
+    subgraph core [Core, C++23]
+        session[Session]
+    end
+    core -->|Screen, a value| app[App, AppKit]
+    app -->|Action| core
+    core --> plan[Plan, a JSON document]
+```
+
+- **The core decides, the app shows.** The core turns a flow and the actions of a person into a value that says everything the window has to show.
+- **The core has no window, file, thread, or clock**, so late answers, retries, and conditions are designed to be tested in milliseconds, on macOS and Linux.
+- **The contract proves itself.** The core has to pass the same 86 examples of flows and plans as every other client.
+- **One third-party library** is planned for the app, nlohmann/json, as a checked copy.
+
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) has the whole design, and [docs/DECISIONS.md](docs/DECISIONS.md) has the reasons with what was not chosen.
 
 ## Contract
 
@@ -27,13 +50,14 @@ Why it is a checked copy and not a Git submodule or a package: [shared files](ht
 
 ## Build
 
-The project needs Xcode 27, and the app is made for macOS 14 and later, on Apple silicon and Intel.
+The project needs Xcode 27.2 or later, and the app is made for macOS 14 and later, on Apple silicon and Intel.
 
 ```bash
 Scripts/build.sh
 ```
 
 The app is then in `build/Build/Products/Debug/RouteReady.app`.
+A new computer is set up in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
 
 ## Layout
 
@@ -42,4 +66,20 @@ The app is then in `build/Build/Products/Debug/RouteReady.app`.
 | `RouteReady` | The AppKit app |
 | `Specification` | The copy of the contract |
 | `Scripts` | The build command, and the scripts of the Mobile Team Handbook in `Scripts/handbook` |
-| `docs` | The plan |
+| `docs` | The documentation |
+
+## Documentation
+
+| Document | What it answers |
+|---|---|
+| [Plan](docs/PLAN.md) | Where does the work stand, and what is next? |
+| [Roadmap](docs/ROADMAP.md) | What comes after the first release? |
+| [Development](docs/DEVELOPMENT.md) | How do I start on a new computer? |
+| [Product](docs/PRODUCT.md) | What does the app do? |
+| [Architecture](docs/ARCHITECTURE.md) | How is it put together? |
+| [Code guide](docs/CODE.md) | Where does a file go, and how is code written? |
+| [Core](docs/CORE.md) | Which types and rules does the core have? |
+| [Design](docs/DESIGN.md) | How does it look, and how is it used? |
+| [Testing](docs/TESTING.md) | How is it tested? |
+| [Delivery](docs/DELIVERY.md) | How does it reach a person's Mac? |
+| [Decisions](docs/DECISIONS.md) | Why is it done this way? |
