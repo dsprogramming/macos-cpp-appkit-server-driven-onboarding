@@ -1,0 +1,50 @@
+cmake_minimum_required(VERSION 3.28)
+
+project(RouteReadyCore LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 23)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+# WARNING_CFLAGS and GCC_TREAT_WARNINGS_AS_ERRORS from the Xcode project.
+set(ROUTEREADY_WARNINGS
+  -Wall
+  -Wextra
+  -Wconversion
+  -Wshadow
+  -Wnon-virtual-dtor
+  -Wno-unused-parameter
+  -Werror
+)
+
+option(ROUTEREADY_SANITIZE "Build with the address and undefined-behavior sanitizers" OFF)
+if(ROUTEREADY_SANITIZE)
+  add_compile_options(-fsanitize=address,undefined -fno-omit-frame-pointer)
+  add_link_options(-fsanitize=address,undefined)
+endif()
+
+include(FetchContent)
+set(BUILD_GMOCK OFF CACHE BOOL "" FORCE)
+set(INSTALL_GTEST OFF CACHE BOOL "" FORCE)
+FetchContent_Declare(
+  googletest
+  GIT_REPOSITORY https://github.com/google/googletest.git
+  GIT_TAG 063de7e9578f82b369302001269680b4b1553359
+  FIND_PACKAGE_ARGS 1.18.0 NAMES GTest
+)
+FetchContent_MakeAvailable(googletest)
+
+# The core has no compiled source before Decimal; this target already carries its
+# include path, language, and warnings.
+add_library(RouteReadyCore INTERFACE)
+target_include_directories(RouteReadyCore INTERFACE Core/include)
+target_compile_features(RouteReadyCore INTERFACE cxx_std_23)
+target_compile_options(RouteReadyCore INTERFACE ${ROUTEREADY_WARNINGS})
+
+add_executable(RouteReadyCoreTests Core/tests/core_test.cpp)
+target_include_directories(RouteReadyCoreTests PRIVATE Core/include Core/src)
+target_link_libraries(RouteReadyCoreTests PRIVATE RouteReadyCore GTest::gtest_main)
+
+enable_testing()
+include(GoogleTest)
+gtest_discover_tests(RouteReadyCoreTests)

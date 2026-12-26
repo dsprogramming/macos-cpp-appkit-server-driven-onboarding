@@ -11,18 +11,18 @@ Updated on 2026-12-26.
 | Block | What | State |
 |---|---|---|
 | 0 | Empty app, the contract, and the documentation | Done |
-| **1** | **Core: build, tests, exact decimals, and CI for the core** | **Next** |
+| **1** | **Core: build, tests, exact decimals, and CI for the core** | **In progress: 1.1 and 1.2 are done** |
 | 2 | Core: reading a flow, and the path | |
 | 3 | Core: typed numbers, the estimate, and the plan | |
 | 4 | Core session and the app | |
 | 5 | UI tests, accessibility, signing, and release `0.1.0` | |
 
-What exists: an app with a menu and an empty window, which builds in Debug and Release, the copy of contract `v1.0.0`, the Handbook scripts, `Scripts/build.sh`, and these documents.
-There is no `Core` folder, no test, no CI, and no release yet.
+What exists: an app with a menu and an empty window, which builds in Debug and Release; `Core` with the library `RouteReadyCore` and the test `RouteReadyCoreTests`, built by CMake as C++23 with the warnings of the Xcode project as errors and run through GoogleTest; the `debug` and `sanitize` presets; `Scripts/test.sh`; the copy of contract `v1.0.0`; the Handbook scripts; `Scripts/build.sh`; and these documents.
+The core has no product code yet, and there is no CI and no release.
 
 ## 2. The next step
 
-Block 1, step 1.1: make `Core` with `CMakeLists.txt`, one trivial test, and `Scripts/test.sh`.
+Block 1, step 1.3: add `--sanitize` and `--filter` to `Scripts/test.sh`.
 What has to be on the computer is in [DEVELOPMENT.md](DEVELOPMENT.md).
 
 ## 3. The blocks

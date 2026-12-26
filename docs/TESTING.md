@@ -29,7 +29,7 @@ A percentage of coverage is not a goal, and an uncovered behavior in section 4 i
 | `Scripts/verify.sh` | Everything above, the formatting, the copies, and the app tests; it has to pass before a commit |
 | `Scripts/uitest.sh` | The UI tests; they take over the mouse and the keyboard while they run |
 
-Today only `Scripts/build.sh` exists.
+Today `Scripts/build.sh` and `Scripts/test.sh` exist; `Scripts/test.sh` has no options yet, and the other scripts come later.
 
 ## 3. Core tests
 

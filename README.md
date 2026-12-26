@@ -3,8 +3,8 @@
 A native Mac client of RouteReady, a server-driven onboarding flow for independent couriers.
 The screens are AppKit in Objective-C++, and the product rules will live in a portable C++23 core.
 
-**Status:** designed, not built yet.
-The repository holds an app with an empty window, a copy of the contract, and the complete design; [docs/PLAN.md](docs/PLAN.md) says what comes next.
+**Status:** the app has an empty window, and the core builds and runs its first test.
+The repository holds the app, the beginning of the core, a copy of the contract, and the complete design; [docs/PLAN.md](docs/PLAN.md) says what comes next.
 
 ## The idea
 
@@ -51,12 +51,23 @@ Why it is a checked copy and not a Git submodule or a package: [shared files](ht
 ## Build
 
 The project needs Xcode 27.2 or later, and the app is made for macOS 14 and later, on Apple silicon and Intel.
+The core and its tests need CMake 3.28 or later.
 
 ```bash
 Scripts/build.sh
 ```
 
 The app is then in `build/Build/Products/Debug/RouteReady.app`.
+
+To build the core and run its tests:
+
+```bash
+Scripts/test.sh
+```
+
+The tests are built in `build/debug`.
+The `sanitize` preset builds them with the address and undefined-behavior sanitizers.
+
 A new computer is set up in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
 
 ## Layout
@@ -64,8 +75,10 @@ A new computer is set up in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
 | Path | What it holds |
 |---|---|
 | `RouteReady` | The AppKit app |
+| `Core` | The portable C++23 core and its tests |
+| `CMakeLists.txt`, `CMakePresets.json` | The build of the core, with the `debug` and `sanitize` presets |
 | `Specification` | The copy of the contract |
-| `Scripts` | The build command, and the scripts of the Mobile Team Handbook in `Scripts/handbook` |
+| `Scripts` | The build and test commands, and the scripts of the Mobile Team Handbook in `Scripts/handbook` |
 | `docs` | The documentation |
 
 ## Documentation
