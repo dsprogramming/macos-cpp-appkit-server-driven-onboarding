@@ -66,7 +66,7 @@ Scripts/test.sh
 ```
 
 The tests are built in `build/debug`.
-The `sanitize` preset builds them with the address and undefined-behavior sanitizers.
+`Scripts/test.sh --sanitize` does the same with the address and undefined-behavior sanitizers, and `Scripts/test.sh --filter 'Decimal*'` runs only the tests whose names match.
 
 A new computer is set up in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
 
