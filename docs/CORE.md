@@ -136,11 +136,21 @@ The order matters, because the first problem is the answer.
   Names from a step that was skipped are not reported, because nobody would have seen them.
 - When a key is repeated in an object, the last one counts, as in JavaScript.
 
+`domain/text.h` holds the one list and the two questions the core asks of a text:
+
+```cpp
+[[nodiscard]] bool has_non_white_space(std::string_view text);
+[[nodiscard]] std::string_view trim_white_space(std::string_view text);
+```
+
 ### The result
 
 ```cpp
 enum class Icon { bag, bicycle, car, city, clock, document, helmet, house, map, mix, phone, privacy, scooter, sliders, vest };
 enum class Picture { welcome, parcel, town, clock, ready };
+
+[[nodiscard]] std::optional<Icon> icon_from_name(std::string_view name);
+[[nodiscard]] std::optional<Picture> picture_from_name(std::string_view name);
 
 struct Point     { std::string title; std::optional<Icon> icon; };
 struct Option    { OptionId id; std::string title; std::optional<Icon> icon; };
