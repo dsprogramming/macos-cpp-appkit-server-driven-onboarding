@@ -83,3 +83,5 @@ A new computer is set up in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
 | [Testing](docs/TESTING.md) | How is it tested? |
 | [Delivery](docs/DELIVERY.md) | How does it reach a person's Mac? |
 | [Decisions](docs/DECISIONS.md) | Why is it done this way? |
+
+The iOS and Android apps are tested together by one [Appium suite in six languages](https://github.com/dsprogramming/appium-multiplatform-e2e), which this app joins once it has its screens and a release.
