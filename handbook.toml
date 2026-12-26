@@ -17,3 +17,11 @@ copy = [
   "contract -> Specification/contract",
   "examples -> Specification/examples",
 ]
+
+[vendor-json]
+source = "https://github.com/nlohmann/json"
+tag = "v3.12.0"
+copy = [
+  "single_include/nlohmann/json.hpp -> ThirdParty/nlohmann/json.hpp",
+  "LICENSE.MIT -> ThirdParty/nlohmann/LICENSE.MIT",
+]

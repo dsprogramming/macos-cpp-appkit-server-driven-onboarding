@@ -13,7 +13,7 @@ From an empty Mac to a running app, and how a change gets into `main`.
 | GitHub CLI | Pull requests, and the state of CI | `brew install gh`, then `gh auth login` |
 
 Python 3 for the Handbook scripts comes with the command line tools of Xcode.
-Nothing else is needed: the contract and later the artwork and the JSON library are in the repository.
+Nothing else is needed: the contract and the JSON library are in the repository; the artwork comes in block 4.
 
 Get the code:
 

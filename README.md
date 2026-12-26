@@ -25,7 +25,7 @@ flowchart LR
 - **The core decides, the app shows.** The core turns a flow and the actions of a person into a value that says everything the window has to show.
 - **The core has no window, file, thread, or clock**, so late answers, retries, and conditions are designed to be tested in milliseconds, on macOS and Linux.
 - **The contract proves itself.** The core has to pass the same 86 examples of flows and plans as every other client.
-- **One third-party library** is planned for the app, nlohmann/json, as a checked copy.
+- **One third-party library**, nlohmann/json, is a checked copy in `ThirdParty/nlohmann`.
 
 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) has the whole design, and [docs/DECISIONS.md](docs/DECISIONS.md) has the reasons with what was not chosen.
 
@@ -78,6 +78,7 @@ A new computer is set up in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
 | `Core` | The portable C++23 core and its tests |
 | `CMakeLists.txt`, `CMakePresets.json` | The build of the core, with the `debug` and `sanitize` presets |
 | `Specification` | The copy of the contract |
+| `ThirdParty` | The checked copy of nlohmann/json |
 | `Scripts` | The build and test commands, and the scripts of the Mobile Team Handbook in `Scripts/handbook` |
 | `docs` | The documentation |
 
