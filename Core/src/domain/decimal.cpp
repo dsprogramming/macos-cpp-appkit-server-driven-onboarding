@@ -32,13 +32,13 @@ std::string digits_of(const std::vector<std::uint32_t>& coefficient) {
 
 }  // namespace
 
-Decimal::Decimal(std::vector<std::uint32_t> coefficient, std::size_t scale)
-    : coefficient_(std::move(coefficient)), scale_(scale) {
+Decimal::Decimal(std::vector<std::uint32_t> coefficient, std::size_t scale) : coefficient_(std::move(coefficient)), scale_(scale) {
     normalize();
 }
 
 void Decimal::normalize() {
-    while (!coefficient_.empty() && coefficient_.back() == 0) coefficient_.pop_back();
+    while (!coefficient_.empty() && coefficient_.back() == 0)
+        coefficient_.pop_back();
     if (coefficient_.empty()) {
         scale_ = 0;
         return;
@@ -50,7 +50,8 @@ void Decimal::normalize() {
             coefficient_[index] = static_cast<std::uint32_t>(current / 10);
             remainder = current % 10;
         }
-        while (!coefficient_.empty() && coefficient_.back() == 0) coefficient_.pop_back();
+        while (!coefficient_.empty() && coefficient_.back() == 0)
+            coefficient_.pop_back();
         --scale_;
     }
 }

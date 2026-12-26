@@ -67,6 +67,7 @@ Scripts/test.sh
 
 The tests are built in `build/debug`.
 `Scripts/test.sh --sanitize` does the same with the address and undefined-behavior sanitizers, and `Scripts/test.sh --filter 'Decimal*'` runs only the tests whose names match.
+`Scripts/verify.sh` runs everything that must pass before a commit.
 
 A new computer is set up in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
 

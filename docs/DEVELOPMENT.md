@@ -46,7 +46,8 @@ Then read [PLAN.md](PLAN.md), sections 1 and 2.
 |---|---|---|
 | Build the app | `Scripts/build.sh` | Yes |
 | Test the core | `Scripts/test.sh` | Yes |
-| Check everything before a commit | `Scripts/verify.sh` | From block 1 |
+| Check the structure | `Scripts/check-structure.sh` | Yes |
+| Check everything before a commit | `Scripts/verify.sh` | Yes |
 | UI tests | `Scripts/uitest.sh` | From block 5 |
 | Where to start a branch | `Scripts/handbook/hb chain` | Yes |
 | What CI is doing | `Scripts/handbook/hb ci` | Yes |

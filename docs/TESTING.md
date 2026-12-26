@@ -29,7 +29,7 @@ A percentage of coverage is not a goal, and an uncovered behavior in section 4 i
 | `Scripts/verify.sh` | Everything above, the formatting, the copies, and the app tests; it has to pass before a commit |
 | `Scripts/uitest.sh` | The UI tests; they take over the mouse and the keyboard while they run |
 
-Today `Scripts/build.sh` and `Scripts/test.sh` exist; the other scripts come later.
+Today `Scripts/build.sh`, `Scripts/test.sh`, `Scripts/check-structure.sh`, and `Scripts/verify.sh` exist; `Scripts/uitest.sh` comes in block 5.
 
 `--filter` takes a GoogleTest filter, and both options may be used together.
 
