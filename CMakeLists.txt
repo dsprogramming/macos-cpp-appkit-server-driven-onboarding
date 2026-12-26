@@ -34,15 +34,19 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(googletest)
 
-# The core has no compiled source before Decimal; this target already carries its
-# include path, language, and warnings.
-add_library(RouteReadyCore INTERFACE)
-target_include_directories(RouteReadyCore INTERFACE Core/include)
-target_compile_features(RouteReadyCore INTERFACE cxx_std_23)
-target_compile_options(RouteReadyCore INTERFACE ${ROUTEREADY_WARNINGS})
+file(GLOB_RECURSE ROUTEREADY_CORE_SOURCES CONFIGURE_DEPENDS Core/src/*.cpp)
+add_library(RouteReadyCore STATIC ${ROUTEREADY_CORE_SOURCES})
+target_include_directories(RouteReadyCore
+  PUBLIC Core/include
+  PRIVATE Core/src ThirdParty
+)
+target_compile_features(RouteReadyCore PUBLIC cxx_std_23)
+target_compile_options(RouteReadyCore PRIVATE ${ROUTEREADY_WARNINGS})
 
-add_executable(RouteReadyCoreTests Core/tests/core_test.cpp)
-target_include_directories(RouteReadyCoreTests PRIVATE Core/include Core/src)
+file(GLOB_RECURSE ROUTEREADY_CORE_TEST_SOURCES CONFIGURE_DEPENDS Core/tests/*.cpp)
+add_executable(RouteReadyCoreTests ${ROUTEREADY_CORE_TEST_SOURCES})
+target_include_directories(RouteReadyCoreTests PRIVATE Core/src)
+target_compile_options(RouteReadyCoreTests PRIVATE ${ROUTEREADY_WARNINGS})
 target_link_libraries(RouteReadyCoreTests PRIVATE RouteReadyCore GTest::gtest_main)
 
 enable_testing()
