@@ -1,8 +1,8 @@
 # Delivery
 
 CI, signing, notarization, and releases.
-**Nothing on this page exists yet:** the core jobs come in block 1, the app job in block 4, and the release in block 5.
-It is written now so that the code is built towards it.
+**The core jobs exist now in `.github/workflows/ci.yml`:** the app job comes in block 4, and the release in block 5.
+The rest is written now so that the code is built towards it.
 
 ## 1. The pipeline
 

@@ -11,18 +11,20 @@ Updated on 2026-12-26.
 | Block | What | State |
 |---|---|---|
 | 0 | Empty app, the contract, and the documentation | Done |
-| **1** | **Core: build, tests, exact decimals, and CI for the core** | **In progress: 1.1 to 1.7 are done** |
+| **1** | **Core: build, tests, exact decimals, and CI for the core** | **In progress: 1.1 to 1.8 are done; CI is next** |
 | 2 | Core: reading a flow, and the path | |
 | 3 | Core: typed numbers, the estimate, and the plan | |
 | 4 | Core session and the app | |
 | 5 | UI tests, accessibility, signing, and release `0.1.0` | |
 
-What exists: an app with a menu and an empty window, which builds in Debug and Release; `Core` with the static library `RouteReadyCore` and the tests `RouteReadyCoreTests`, built by CMake as C++23 with the warnings of the Xcode project as errors and run through GoogleTest; `RouteReadyCore` is also a target of the Xcode project, and the app links it and has `Core/include` in its header search paths; `Decimal` with its tests; the `debug` and `sanitize` presets; `Scripts/test.sh` with `--sanitize` and `--filter`; `.clang-format`; `Scripts/check-structure.sh` with `--self-test`; `Scripts/verify.sh`; the copy of contract `v1.0.0`; the checked copy of nlohmann/json `v3.12.0` in `ThirdParty/nlohmann`, with `Core/src/json/json.h` around it; the Handbook scripts; `Scripts/build.sh`; and these documents.
-There is no CI and no release yet.
+What exists: an app with a menu and an empty window, which builds in Debug and Release; `Core` with the static library `RouteReadyCore` and the tests `RouteReadyCoreTests`, built by CMake as C++23 with the warnings of the Xcode project as errors and run through GoogleTest; `RouteReadyCore` is also a target of the Xcode project, and the app links it and has `Core/include` in its header search paths; `Decimal` with its tests; the `debug` and `sanitize` presets; `Scripts/test.sh` with `--sanitize` and `--filter`; `.clang-format`; `Scripts/check-structure.sh` with `--self-test`; `Scripts/verify.sh`; the core jobs `core-linux` and `core-intel` in `.github/workflows/ci.yml`; the Dependabot file for actions; the copy of contract `v1.0.0`; the checked copy of nlohmann/json `v3.12.0` in `ThirdParty/nlohmann`, with `Core/src/json/json.h` around it; the Handbook scripts; `Scripts/build.sh`; and these documents.
+The CI workflow has not run yet, and there is no release.
 
 ## 2. The next step
 
-Block 1, step 1.8: add `.github/workflows/ci.yml` with `core-linux` and `core-intel`, and the Dependabot file for actions.
+Block 1 is waiting for CI: push the branch and open the pull request.
+`core-linux` runs on the pull request; after its merge, the push to `main` runs `core-intel`.
+When both are green, block 1 is done and block 2, step 2.1 starts: IDs, white space, artwork names, the types of a flow, and `InputError`.
 What has to be on the computer is in [DEVELOPMENT.md](DEVELOPMENT.md).
 
 ## 3. The blocks
