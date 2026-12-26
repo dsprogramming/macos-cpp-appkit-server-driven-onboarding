@@ -74,6 +74,13 @@ std::optional<Decimal> Decimal::parse(std::string_view text) {
     }
     if (digits.empty()) return std::nullopt;
 
+    // Only the fractional zeros are dropped here; zeros of the whole part stay.
+    while (scale > 0 && digits.back() == '0') {
+        digits.pop_back();
+        --scale;
+    }
+    if (digits.empty()) return Decimal{};
+
     const std::size_t first = digits.find_first_not_of('0');
     if (first == std::string::npos) return Decimal{};
     digits.erase(0, first);

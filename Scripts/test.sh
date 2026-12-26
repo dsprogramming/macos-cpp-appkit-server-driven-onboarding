@@ -62,7 +62,7 @@ cmake --preset "$preset"
 cmake --build --preset "$preset" --parallel
 
 if [[ $pattern_given -eq 1 ]]; then
-    (cd "build/$preset" && ./RouteReadyCoreTests "--gtest_filter=$pattern")
+    (cd "build/$preset" && ./RouteReadyCoreTests "--gtest_filter=$pattern" --gtest_fail_if_no_test_selected)
 else
     ctest --preset "$preset"
 fi

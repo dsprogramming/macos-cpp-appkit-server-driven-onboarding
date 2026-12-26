@@ -32,6 +32,7 @@ A percentage of coverage is not a goal, and an uncovered behavior in section 4 i
 Today `Scripts/build.sh`, `Scripts/test.sh`, `Scripts/check-structure.sh`, and `Scripts/verify.sh` exist; `Scripts/uitest.sh` comes in block 5.
 
 `--filter` takes a GoogleTest filter, and both options may be used together.
+A filter that matches no test fails.
 
 ## 3. Core tests
 
