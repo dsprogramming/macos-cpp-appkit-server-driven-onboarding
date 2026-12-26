@@ -13,7 +13,7 @@ From an empty Mac to a running app, and how a change gets into `main`.
 | GitHub CLI | Pull requests, and the state of CI | `brew install gh`, then `gh auth login` |
 
 Python 3 for the Handbook scripts comes with the command line tools of Xcode.
-Nothing else is needed: the contract and later the artwork and the JSON library are in the repository.
+Nothing else is needed: the contract and the JSON library are in the repository; the artwork comes in block 4.
 
 Get the code:
 
@@ -45,8 +45,9 @@ Then read [PLAN.md](PLAN.md), sections 1 and 2.
 | Task | Command | Exists |
 |---|---|---|
 | Build the app | `Scripts/build.sh` | Yes |
-| Test the core | `Scripts/test.sh` | From block 1 |
-| Check everything before a commit | `Scripts/verify.sh` | From block 1 |
+| Test the core | `Scripts/test.sh` | Yes |
+| Check the structure | `Scripts/check-structure.sh` | Yes |
+| Check everything before a commit | `Scripts/verify.sh` | Yes |
 | UI tests | `Scripts/uitest.sh` | From block 5 |
 | Where to start a branch | `Scripts/handbook/hb chain` | Yes |
 | What CI is doing | `Scripts/handbook/hb ci` | Yes |

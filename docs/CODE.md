@@ -85,6 +85,7 @@ Core/
 │       ├── review.cpp
 │       └── session.cpp
 └── tests/
+    ├── core_test.cpp            the trivial test of the build
     ├── domain/                  decimal_test, input_test, progress_test
     ├── json/                    flow_examples_test, flow_reader_test, flow_damage_test, plan_examples_test
     ├── session/                 review_test, session_test, session_stale_test

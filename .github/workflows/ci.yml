@@ -1,0 +1,45 @@
+# The core jobs of docs/DELIVERY.md; the app job and the release come in later blocks.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  core-linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      CC: gcc-14
+      CXX: g++-14
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Scripts/test.sh
+        run: Scripts/test.sh
+
+      - name: Scripts/test.sh --sanitize
+        run: Scripts/test.sh --sanitize
+
+      - name: Scripts/check-structure.sh
+        run: Scripts/check-structure.sh
+
+  core-intel:
+    # The Intel machine has Xcode 26.6, so it builds the core with CMake and not the Xcode project.
+    if: ${{ github.event_name == 'push' }}
+    runs-on: macos-26-intel
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Scripts/test.sh
+        run: Scripts/test.sh

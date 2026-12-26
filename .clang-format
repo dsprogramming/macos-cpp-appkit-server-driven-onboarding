@@ -1,0 +1,21 @@
+# The C++ of the core and its tests.
+BasedOnStyle: LLVM
+Language: Cpp
+AccessModifierOffset: -4
+AllowShortFunctionsOnASingleLine: None
+AllowShortIfStatementsOnASingleLine: WithoutElse
+ColumnLimit: 140
+IndentWidth: 4
+PointerAlignment: Left
+ReferenceAlignment: Left
+SpacesBeforeTrailingComments: 2
+---
+# The Objective-C++ of the app keeps the Cocoa pointer style.
+BasedOnStyle: LLVM
+Language: ObjC
+ColumnLimit: 140
+IndentWidth: 4
+ObjCBlockIndentWidth: 4
+PointerAlignment: Right
+ReferenceAlignment: Left
+SpacesBeforeTrailingComments: 2

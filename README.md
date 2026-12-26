@@ -3,8 +3,8 @@
 A native Mac client of RouteReady, a server-driven onboarding flow for independent couriers.
 The screens are AppKit in Objective-C++, and the product rules will live in a portable C++23 core.
 
-**Status:** designed, not built yet.
-The repository holds an app with an empty window, a copy of the contract, and the complete design; [docs/PLAN.md](docs/PLAN.md) says what comes next.
+**Status:** the app has an empty window; it links the core, which builds with exact decimals and passing tests.
+The repository holds the app, the beginning of the core, a copy of the contract and of nlohmann/json, and the complete design; [docs/PLAN.md](docs/PLAN.md) says what comes next.
 
 ## The idea
 
@@ -25,7 +25,7 @@ flowchart LR
 - **The core decides, the app shows.** The core turns a flow and the actions of a person into a value that says everything the window has to show.
 - **The core has no window, file, thread, or clock**, so late answers, retries, and conditions are designed to be tested in milliseconds, on macOS and Linux.
 - **The contract proves itself.** The core has to pass the same 86 examples of flows and plans as every other client.
-- **One third-party library** is planned for the app, nlohmann/json, as a checked copy.
+- **One third-party library**, nlohmann/json, is a checked copy in `ThirdParty/nlohmann`.
 
 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) has the whole design, and [docs/DECISIONS.md](docs/DECISIONS.md) has the reasons with what was not chosen.
 
@@ -51,12 +51,24 @@ Why it is a checked copy and not a Git submodule or a package: [shared files](ht
 ## Build
 
 The project needs Xcode 27.2 or later, and the app is made for macOS 14 and later, on Apple silicon and Intel.
+The core and its tests need CMake 3.28 or later.
 
 ```bash
 Scripts/build.sh
 ```
 
 The app is then in `build/Build/Products/Debug/RouteReady.app`.
+
+To build the core and run its tests:
+
+```bash
+Scripts/test.sh
+```
+
+The tests are built in `build/debug`.
+`Scripts/test.sh --sanitize` does the same with the address and undefined-behavior sanitizers, and `Scripts/test.sh --filter 'Decimal*'` runs only the tests whose names match.
+`Scripts/verify.sh` runs everything that must pass before a commit.
+
 A new computer is set up in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
 
 ## Layout
@@ -64,8 +76,11 @@ A new computer is set up in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
 | Path | What it holds |
 |---|---|
 | `RouteReady` | The AppKit app |
+| `Core` | The portable C++23 core and its tests |
+| `CMakeLists.txt`, `CMakePresets.json` | The build of the core, with the `debug` and `sanitize` presets |
 | `Specification` | The copy of the contract |
-| `Scripts` | The build command, and the scripts of the Mobile Team Handbook in `Scripts/handbook` |
+| `ThirdParty` | The checked copy of nlohmann/json |
+| `Scripts` | The build and test commands, and the scripts of the Mobile Team Handbook in `Scripts/handbook` |
 | `docs` | The documentation |
 
 ## Documentation

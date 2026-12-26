@@ -17,6 +17,14 @@
       "name": "Products",
       "children": [
         { "path": "<PRODUCTS>/RouteReady.app", "id": "8BAA5B2630DF355F00AC3A09", "type": "wrapper.application", "index": false },
+        { "path": "<PRODUCTS>/libRouteReadyCore.a", "id": "8B1C73FC30E05D2F0044438F", "type": "archive.ar", "index": false, "target-membership": [ "RouteReady/frameworks" ] },
+      ],
+    }, {
+      "kind": "group",
+      "path": "Core",
+      "children": [
+        { "kind": "folder", "path": "include", "target-membership": [ "RouteReadyCore" ] },
+        { "kind": "folder", "path": "src", "target-membership": [ "RouteReadyCore" ] },
       ],
     },
   ],
@@ -26,6 +34,9 @@
       "id": "8BAA5B2530DF355F00AC3A09",
       "product": "Products/RouteReady.app",
       "product-type": "application",
+      "dependencies": [
+        "RouteReadyCore",
+      ],
       "build-phases": [
         "compile-sources",
         "frameworks",
@@ -41,6 +52,10 @@
         "ENABLE_APP_SANDBOX": "YES",
         "ENABLE_HARDENED_RUNTIME": "YES",
         "GENERATE_INFOPLIST_FILE": "YES",
+        "HEADER_SEARCH_PATHS": [
+          "$(inherited)",
+          "$(SRCROOT)/Core/include",
+        ],
         "INFOPLIST_KEY_LSApplicationCategoryType": "public.app-category.productivity",
         "INFOPLIST_KEY_NSPrincipalClass": "NSApplication",
         "INFOPLIST_KEY_NSViewGestureRecognizerIsExclusive": "NO",
@@ -57,6 +72,23 @@
         "PRODUCT_NAME": "$(TARGET_NAME)",
         "STRING_CATALOG_GENERATE_SYMBOLS": "YES",
         "SWIFT_EMIT_LOC_STRINGS": "YES",
+      },
+    }, {
+      "name": "RouteReadyCore",
+      "id": "8B1C73FB30E05D2F0044438F",
+      "product": "Products/libRouteReadyCore.a",
+      "product-type": "library.static",
+      "build-phases": [
+        "compile-sources",
+      ],
+      "build-settings": {
+        "HEADER_SEARCH_PATHS": [
+          "$(inherited)",
+          "$(SRCROOT)/Core/include",
+          "$(SRCROOT)/Core/src",
+          "$(SRCROOT)/ThirdParty",
+        ],
+        "PRODUCT_NAME": "$(TARGET_NAME)",
       },
     },
   ],

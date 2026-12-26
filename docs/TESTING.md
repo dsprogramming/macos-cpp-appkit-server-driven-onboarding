@@ -29,7 +29,9 @@ A percentage of coverage is not a goal, and an uncovered behavior in section 4 i
 | `Scripts/verify.sh` | Everything above, the formatting, the copies, and the app tests; it has to pass before a commit |
 | `Scripts/uitest.sh` | The UI tests; they take over the mouse and the keyboard while they run |
 
-Today only `Scripts/build.sh` exists.
+Today `Scripts/build.sh`, `Scripts/test.sh`, `Scripts/check-structure.sh`, and `Scripts/verify.sh` exist; `Scripts/uitest.sh` comes in block 5.
+
+`--filter` takes a GoogleTest filter, and both options may be used together.
 
 ## 3. Core tests
 
@@ -69,7 +71,7 @@ The folders are the ones of the layers: `domain`, `json`, and `session`; `suppor
 
 | File | What it proves | Block |
 |---|---|---|
-| `decimal_test.cpp` | Reading, the shortest text, comparison, multiplication over the border of one part, rounding down, and numbers of 100 digits | 1 |
+| `decimal_test.cpp` | Reading, the shortest text, comparison, multiplication over the border of one part, rounding down, and numbers of 100 digits | — |
 | `flow_examples_test.cpp` | Each of the 62 files in `examples/flows`: the steps and the skipped steps, or the error with its step and reason | 2 |
 | `flow_reader_test.cpp` | What the examples do not show: broken JSON, broken UTF-8, a repeated key, `4.0` and a huge number as an integer, a title of a no-break space, unknown artwork, and the built-in flow | 2 |
 | `flow_damage_test.cpp` | Every example with bytes removed, changed, and repeated by a fixed sequence: the reader answers and never crashes; it matters most with sanitizers | 2 |

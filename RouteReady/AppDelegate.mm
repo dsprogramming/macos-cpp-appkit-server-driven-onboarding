@@ -26,8 +26,12 @@
 }
 
 - (NSWindow *)makeWindow {
-    NSWindowStyleMask style = NSWindowStyleMaskTitled | NSWindowStyleMaskClosable | NSWindowStyleMaskMiniaturizable | NSWindowStyleMaskResizable;
-    NSWindow *window = [[NSWindow alloc] initWithContentRect:NSMakeRect(0, 0, 720, 640) styleMask:style backing:NSBackingStoreBuffered defer:NO];
+    NSWindowStyleMask style =
+        NSWindowStyleMaskTitled | NSWindowStyleMaskClosable | NSWindowStyleMaskMiniaturizable | NSWindowStyleMaskResizable;
+    NSWindow *window = [[NSWindow alloc] initWithContentRect:NSMakeRect(0, 0, 720, 640)
+                                                   styleMask:style
+                                                     backing:NSBackingStoreBuffered
+                                                       defer:NO];
     // ARC owns the window, so closing it must not release it a second time.
     window.releasedWhenClosed = NO;
     window.title = @"RouteReady";
