@@ -1,0 +1,14 @@
+{
+  "version": "0.9.0",
+  "commit": "8e5ffec",
+  "files": {
+    "README.md": "0fa85d80af1741d4efbccdc3380e21923684199e09e9563c02dd0de6f900ae1b",
+    "ci/junit_failures.py": "ad9c4281c605e0edd0e1f3ed75ee13c545a61a819c44304093c2d9dec1a1e9b4",
+    "ci/runs.py": "339528bbfa65fe6d74ab358818ffd9a23a0c983b04ddc440f5a4c4d6a4d77955",
+    "git/chain.py": "297117ed63beaf55da2987b4d067327c3255c0e90ac36102e18444b156fc3b51",
+    "handbook.py": "fb888310d0177b533b6e8cbe4b969f89a7c119bcc87e5e049340da6f2c1ddc85",
+    "handbook_config.py": "009440b3a850415272ec2ff43d748c88e93245a50b6c0ea623bfa3001c209ace",
+    "hb": "96d9ba5d4925834449a4918fec0271273b470ab6f5c9456fb469a05c0cbbb0f7",
+    "vendor/vendor.py": "9a878dfca49d6365039451131eb18ec7ef928e25e9dda3461ab9593c16d11bbc"
+  }
+}

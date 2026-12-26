@@ -1,0 +1,22 @@
+{
+  "why": "A retry could not be told from a second plan.",
+  "flow": "full",
+  "verdict": { "error": "malformed" },
+  "document": {
+    "version": 1,
+    "flow": { "version": 2, "revision": "example-full", "language": "en" },
+    "client": { "platform": "ios", "appVersion": "0.1.0" },
+    "answers": [
+      { "step": "transport", "type": "single_choice", "value": { "option": "bicycle" } },
+      {
+        "step": "equipment-bicycle",
+        "type": "multi_choice",
+        "value": { "options": ["insulated_delivery_bag", "phone_mount", "protective_helmet", "reflective_gear"] }
+      },
+      { "step": "area", "type": "single_choice", "value": { "option": "city_center" } },
+      { "step": "availability", "type": "input", "value": { "decimal": "20" } }
+    ],
+    "skipped": [],
+    "shown": { "estimate": 48 }
+  }
+}

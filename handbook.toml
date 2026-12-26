@@ -1,0 +1,19 @@
+# Settings for the handbook scripts. A command line option always wins over this file.
+
+[handbook]
+# The folders to install; after changing the list run `handbook.py update`.
+modules = ["git", "ci", "vendor"]
+folder = "Scripts/handbook"
+
+[project]
+repo = "dsprogramming/macos-cpp-appkit-server-driven-onboarding"
+trunk = "main"
+
+# The contract: a copy of one released tag; another release is a changed tag and `hb vendor --update`.
+[vendor-contract]
+source = "https://github.com/dsprogramming/server-driven-app-contracts"
+tag = "v1.0.0"
+copy = [
+  "contract -> Specification/contract",
+  "examples -> Specification/examples",
+]
