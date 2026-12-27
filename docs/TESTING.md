@@ -77,9 +77,9 @@ The folders are the ones of the layers: `domain`, `json`, and `session`; `suppor
 | `flow_types_test.cpp` | The flow value types, their variants, `InputError`, and `Overloaded` | — |
 | `ids_test.cpp` | `StepId` and `OptionId` compare and equate by value | — |
 | `text_test.cpp` | Every white-space character of the contract is found and trimmed, and other characters stay | — |
-| `flow_examples_test.cpp` | Each of the 62 files in `examples/flows`: the steps and the skipped steps, or the error with its step and reason | 2 |
-| `flow_reader_test.cpp` | What the examples do not show: broken JSON, broken UTF-8, a repeated key, `4.0` and a huge number as an integer, a title of a no-break space, unknown artwork, and the built-in flow | 2 |
-| `flow_damage_test.cpp` | Every example with bytes removed, changed, and repeated by a fixed sequence: the reader answers and never crashes; it matters most with sanitizers | 2 |
+| `flow_examples_test.cpp` | Each of the 62 files in `examples/flows`: the steps and the skipped steps, or the error with its step and reason | — |
+| `flow_reader_test.cpp` | What the examples do not show: broken JSON, broken UTF-8, a repeated key, `4.0` and a huge number as an integer, a title of a no-break space, unknown artwork, and the built-in flow | — |
+| `flow_damage_test.cpp` | Every example with bytes removed, changed, and repeated by a fixed sequence: the reader answers and never crashes; it matters most with sanitizers | — |
 | `progress_test.cpp` | The path, Back past a skipped step, an answer that comes back, and the move to a newer flow, also one with its options in another order | 2 |
 | `input_test.cpp` | Every kind of typed text, both limits, and precision | 3 |
 | `plan_examples_test.cpp` | Each of the 24 files in `examples/plans`: the path, and exactly the same document | 3 |

@@ -29,6 +29,7 @@ All of them were made in December 2026.
 | [M21](#m21--a-signed-and-notarized-disk-image) | A release is a signed and notarized disk image on GitHub |
 | [M22](#m22--rules-are-checked-by-a-script) | The architecture rules are checked by a script |
 | [M23](#m23--one-session-instead-of-a-view-model-for-each-screen) | One session instead of a view model for each screen |
+| [M24](#m24--a-sanitized-googletest-for-sanitized-tests) | The sanitize preset builds GoogleTest with the same sanitizers |
 
 ## M1 — AppKit in Objective-C++
 
@@ -223,3 +224,12 @@ The architecture is a functional core with an imperative shell: `Session` takes 
 - **Not the classic layers with a class for each use case and repository:** all actions here change one state, so those classes would only pass calls on.
 - **Price:** `Session` can grow.
   Its parts, such as the path, the review, and the reader, are therefore types of their own, and `session.cpp` only connects them.
+
+## M24 — A sanitized GoogleTest for sanitized tests
+
+The `sanitize` preset builds GoogleTest through `FetchContent`, also when an installed copy exists, because the tests and the library must use the same sanitizers.
+An installed GoogleTest is built without AddressSanitizer, and mixing it with sanitized libc++ containers reports a false container overflow in `GTestIsInitialized`.
+This is the exception to [M14](#m14--googletest).
+
+- **Not an installed copy:** Homebrew's GoogleTest gives that false report as soon as the test suite grows.
+- **Not turning container checks off:** they stay part of the sanitizer run.

@@ -12,17 +12,17 @@ Updated on 2026-12-27.
 |---|---|---|
 | 0 | Empty app, the contract, and the documentation | Done |
 | 1 | Core: build, tests, exact decimals, and CI for the core | Done |
-| **2** | **Core: reading a flow, and the path** | **In progress: 2.2 is done** |
+| **2** | **Core: reading a flow, and the path** | **In progress: 2.3 is done** |
 | 3 | Core: typed numbers, the estimate, and the plan | |
 | 4 | Core session and the app | |
 | 5 | UI tests, accessibility, signing, and release `0.1.0` | |
 
-What exists: an app with a menu and an empty window, which builds in Debug and Release; `Core` with the static library `RouteReadyCore` and the tests `RouteReadyCoreTests`, built by CMake as C++23 with the warnings of the Xcode project as errors and run through GoogleTest; `RouteReadyCore` is also a target of the Xcode project, and the app links it and has `Core/include` in its header search paths; `Decimal` with its tests; `StepId`, `OptionId`, the `Icon` and `Picture` names, the flow value types, `InputError`, and the white-space helpers with their tests; the flow reader and `Flow::create`; the `debug` and `sanitize` presets; `Scripts/test.sh` with `--sanitize` and `--filter`; `.clang-format`; `Scripts/check-structure.sh` with `--self-test`; `Scripts/verify.sh`; the core jobs `core-linux` and `core-intel` in `.github/workflows/ci.yml`; the Dependabot file for actions; the copy of contract `v1.0.0`; the checked copy of nlohmann/json `v3.12.0` in `ThirdParty/nlohmann`, with `Core/src/json/json.h` around it; the Handbook scripts; `Scripts/build.sh`; and these documents.
+What exists: an app with a menu and an empty window, which builds in Debug and Release; `Core` with the static library `RouteReadyCore` and the tests `RouteReadyCoreTests`, built by CMake as C++23 with the warnings of the Xcode project as errors and run through GoogleTest; `RouteReadyCore` is also a target of the Xcode project, and the app links it and has `Core/include` in its header search paths; `Decimal` with its tests; `StepId`, `OptionId`, the `Icon` and `Picture` names, the flow value types, `InputError`, and the white-space helpers with their tests; the flow reader and `Flow::create`, with the tests of the 62 flow examples, the missing cases, and the damaged documents; the `debug` and `sanitize` presets; `Scripts/test.sh` with `--sanitize` and `--filter`; `.clang-format`; `Scripts/check-structure.sh` with `--self-test`; `Scripts/verify.sh`; the core jobs `core-linux` and `core-intel` in `.github/workflows/ci.yml`; the Dependabot file for actions; the copy of contract `v1.0.0`; the checked copy of nlohmann/json `v3.12.0` in `ThirdParty/nlohmann`, with `Core/src/json/json.h` around it; the Handbook scripts; `Scripts/build.sh`; and these documents.
 CI is green on Linux and Intel, and there is no release yet.
 
 ## 2. The next step
 
-Block 2, step 2.3: a test for each file in `examples/flows`, the tests of what the examples leave out, and the damaged documents.
+Block 2, step 2.4: `Progress` with the path, Back, a restart, and the move to a newer flow.
 What has to be on the computer is in [DEVELOPMENT.md](DEVELOPMENT.md).
 
 ## 3. The blocks
