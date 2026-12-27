@@ -1,8 +1,8 @@
 {
   "contract": {
     "source": "https://github.com/dsprogramming/server-driven-app-contracts",
-    "tag": "v1.0.0",
-    "commit": "0364a75b85495bb4ceeac80c497bf0aa34eff040",
+    "tag": "v0.1.0",
+    "commit": "6b81188dbb23a83b0f91dc682ea8f32087e5aec4",
     "copy": [
       "contract -> Specification/contract",
       "examples -> Specification/examples"

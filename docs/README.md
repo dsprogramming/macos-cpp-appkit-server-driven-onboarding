@@ -14,7 +14,7 @@
 | Why is it done this way? | [DECISIONS.md](DECISIONS.md) |
 | What comes later? | [ROADMAP.md](ROADMAP.md) |
 
-What a flow and a plan look like is not described here: it belongs to the [contract](https://github.com/dsprogramming/server-driven-app-contracts/tree/v1.0.0/docs).
+What a flow and a plan look like is not described here: it belongs to the [contract](https://github.com/dsprogramming/server-driven-app-contracts/tree/v0.1.0/docs).
 
 ## Rules for these documents
 

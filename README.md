@@ -32,10 +32,10 @@ flowchart LR
 ## Contract
 
 What a flow and a plan look like is decided in [server-driven-app-contracts](https://github.com/dsprogramming/server-driven-app-contracts).
-This repository uses its release [`v1.0.0`](https://github.com/dsprogramming/server-driven-app-contracts/tree/v1.0.0):
+This repository uses its release [`v0.1.0`](https://github.com/dsprogramming/server-driven-app-contracts/tree/v0.1.0):
 
-- [the flow](https://github.com/dsprogramming/server-driven-app-contracts/blob/v1.0.0/docs/FLOW.md): the questions, the texts, the order, and the conditions;
-- [the answers](https://github.com/dsprogramming/server-driven-app-contracts/blob/v1.0.0/docs/ANSWERS.md): what the app sends and what it may get back.
+- [the flow](https://github.com/dsprogramming/server-driven-app-contracts/blob/v0.1.0/docs/FLOW.md): the questions, the texts, the order, and the conditions;
+- [the answers](https://github.com/dsprogramming/server-driven-app-contracts/blob/v0.1.0/docs/ANSWERS.md): what the app sends and what it may get back.
 
 [`Specification`](Specification) is a copy of the schemas, the built-in flow, and the examples of that release, so the build and the tests need no network.
 The release is named by `tag` in [`handbook.toml`](handbook.toml), and `vendor.lock.json` holds its commit and the hash of every file.
