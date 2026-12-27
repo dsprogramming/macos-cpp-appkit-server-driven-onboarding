@@ -124,6 +124,7 @@ The order matters, because the first problem is the answer.
 
 - An ID matches `^[a-z][a-z0-9_-]{0,63}$`.
   The patterns are written as small functions; `std::regex` is not used, because it is slow and its behavior differs between libraries.
+  `is_valid_id` in `ids.h` answers this question.
 - The schema is the full list of shapes: a `when`, an `isOneOf`, `options`, `points`, and `factors` have at least one item, and the IDs in `isOneOf` are different.
 - A text needs at least one character that is not white space.
   White space is what `\s` means in the contract, so a no-break space counts too; `domain/text.h` has the one list, and a typed number uses it as well.
