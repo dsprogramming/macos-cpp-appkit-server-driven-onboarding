@@ -1,9 +1,11 @@
 #pragma once
 
 #include <cstddef>
+#include <optional>
 #include <variant>
 
 #include "routeready/domain/decimal.h"
+#include "routeready/domain/flow.h"
 
 namespace routeready {
 
@@ -26,5 +28,8 @@ struct TooPrecise {
 };
 
 using InputError = std::variant<Empty, NotANumber, OutOfRange, TooPrecise>;
+
+/// Precision and limits: steps 3 and 4 below; continue_in asks the same question about an earlier answer.
+[[nodiscard]] std::optional<InputError> problem_with(const Decimal& number, const InputContent& content);
 
 }  // namespace routeready
