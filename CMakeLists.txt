@@ -24,6 +24,10 @@ if(ROUTEREADY_SANITIZE)
 endif()
 
 include(FetchContent)
+if(ROUTEREADY_SANITIZE)
+  # An installed GoogleTest was built without the sanitizers; mixing it with sanitized test code reports false container overflows in libc++.
+  set(FETCHCONTENT_TRY_FIND_PACKAGE_MODE NEVER)
+endif()
 set(BUILD_GMOCK OFF CACHE BOOL "" FORCE)
 set(INSTALL_GTEST OFF CACHE BOOL "" FORCE)
 FetchContent_Declare(
@@ -45,8 +49,9 @@ target_compile_options(RouteReadyCore PRIVATE ${ROUTEREADY_WARNINGS})
 
 file(GLOB_RECURSE ROUTEREADY_CORE_TEST_SOURCES CONFIGURE_DEPENDS Core/tests/*.cpp)
 add_executable(RouteReadyCoreTests ${ROUTEREADY_CORE_TEST_SOURCES})
-target_include_directories(RouteReadyCoreTests PRIVATE Core/src)
+target_include_directories(RouteReadyCoreTests PRIVATE Core/src Core/tests)
 target_compile_options(RouteReadyCoreTests PRIVATE ${ROUTEREADY_WARNINGS})
+target_compile_definitions(RouteReadyCoreTests PRIVATE ROUTEREADY_SOURCE_DIR="${CMAKE_CURRENT_SOURCE_DIR}")
 target_link_libraries(RouteReadyCoreTests PRIVATE RouteReadyCore GTest::gtest_main)
 
 enable_testing()

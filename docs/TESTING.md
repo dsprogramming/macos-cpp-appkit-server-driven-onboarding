@@ -32,6 +32,7 @@ A percentage of coverage is not a goal, and an uncovered behavior in section 4 i
 Today `Scripts/build.sh`, `Scripts/test.sh`, `Scripts/check-structure.sh`, and `Scripts/verify.sh` exist; `Scripts/uitest.sh` comes in block 5.
 
 `--filter` takes a GoogleTest filter, and both options may be used together.
+A filter that matches no test fails.
 
 ## 3. Core tests
 
@@ -71,11 +72,15 @@ The folders are the ones of the layers: `domain`, `json`, and `session`; `suppor
 
 | File | What it proves | Block |
 |---|---|---|
+| `artwork_test.cpp` | Every name of the icon and picture vocabulary matches its value, and other names are absent | — |
 | `decimal_test.cpp` | Reading, the shortest text, comparison, multiplication over the border of one part, rounding down, and numbers of 100 digits | — |
-| `flow_examples_test.cpp` | Each of the 62 files in `examples/flows`: the steps and the skipped steps, or the error with its step and reason | 2 |
-| `flow_reader_test.cpp` | What the examples do not show: broken JSON, broken UTF-8, a repeated key, `4.0` and a huge number as an integer, a title of a no-break space, unknown artwork, and the built-in flow | 2 |
-| `flow_damage_test.cpp` | Every example with bytes removed, changed, and repeated by a fixed sequence: the reader answers and never crashes; it matters most with sanitizers | 2 |
-| `progress_test.cpp` | The path, Back past a skipped step, an answer that comes back, and the move to a newer flow, also one with its options in another order | 2 |
+| `flow_types_test.cpp` | The flow value types, their variants, `InputError`, and `Overloaded` | — |
+| `ids_test.cpp` | `StepId` and `OptionId` compare and equate by value | — |
+| `text_test.cpp` | Every white-space character of the contract is found and trimmed, and other characters stay | — |
+| `flow_examples_test.cpp` | Each of the 62 files in `examples/flows`: the steps and the skipped steps, or the error with its step and reason | — |
+| `flow_reader_test.cpp` | What the examples do not show: broken JSON, broken UTF-8, a repeated key, `4.0` and a huge number as an integer, a title of a no-break space, unknown artwork, and the built-in flow | — |
+| `flow_damage_test.cpp` | Every example with bytes removed, changed, and repeated by a fixed sequence: the reader answers and never crashes; it matters most with sanitizers | — |
+| `progress_test.cpp` | The path, Back past a skipped step, an answer that comes back, and the move to a newer flow, also one with its options in another order | — |
 | `input_test.cpp` | Every kind of typed text, both limits, and precision | 3 |
 | `plan_examples_test.cpp` | Each of the 24 files in `examples/plans`: the path, and exactly the same document | 3 |
 | `review_test.cpp` | The rows, one stop and two stops, and a flow without an estimate | 3 |

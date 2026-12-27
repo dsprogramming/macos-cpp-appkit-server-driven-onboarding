@@ -43,6 +43,14 @@ TEST(Decimal, WritesTheShortestText) {
     EXPECT_EQ(decimal("1.010").text(), "1.01");
 }
 
+TEST(Decimal, DropsALongRunOfTrailingZerosOfTheFraction) {
+    const std::string long_text = "0.1" + std::string(100000, '0');
+    const auto long_decimal = decimal(long_text);
+    EXPECT_EQ(long_decimal.text(), "0.1");
+    EXPECT_EQ(long_decimal.fraction_digits(), std::size_t{1});
+    EXPECT_EQ(long_decimal, decimal("0.1"));
+}
+
 TEST(Decimal, CountsFractionDigitsInTheShortestText) {
     EXPECT_EQ(decimal("7.500").fraction_digits(), std::size_t{1});
     EXPECT_EQ(decimal("20.0").fraction_digits(), std::size_t{0});

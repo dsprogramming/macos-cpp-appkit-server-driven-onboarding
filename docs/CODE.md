@@ -70,6 +70,7 @@ Core/
 ├── src/
 │   ├── domain/
 │   │   ├── decimal.cpp
+│   │   ├── ids.cpp
 │   │   ├── text.h, .cpp         white space, the one list of it
 │   │   ├── artwork.cpp          the only file that lists the names of icons and pictures
 │   │   ├── flow.cpp             the rules between the steps
@@ -86,7 +87,7 @@ Core/
 │       └── session.cpp
 └── tests/
     ├── core_test.cpp            the trivial test of the build
-    ├── domain/                  decimal_test, input_test, progress_test
+    ├── domain/                  artwork_test, decimal_test, flow_types_test, ids_test, input_test, progress_test, text_test
     ├── json/                    flow_examples_test, flow_reader_test, flow_damage_test, plan_examples_test
     ├── session/                 review_test, session_test, session_stale_test
     └── support/                 example_files.h, .cpp: finds and reads the examples
