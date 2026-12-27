@@ -12,7 +12,7 @@ A courier answers a few questions about transport, equipment, area, and weekly h
 The app does not contain the questions.
 It gets one document, the flow, with the questions, the texts, the order, the conditions, and the estimate, and it knows only five types of steps.
 A new question therefore needs no new app.
-The contract is described in [server-driven-app-contracts](https://github.com/dsprogramming/server-driven-app-contracts/tree/v1.0.0/docs), and this page does not repeat its fields.
+The contract is described in [server-driven-app-contracts](https://github.com/dsprogramming/server-driven-app-contracts/tree/v0.1.0/docs), and this page does not repeat its fields.
 
 ## 2. The built-in flow
 

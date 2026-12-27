@@ -6,7 +6,7 @@ They leave out `#include`, the namespace, and the line `bool operator==(const T&
 
 The rules were tried on 2026-12-26 in a prototype that was thrown away: it read all 62 flows and wrote all 24 plans of the contract, and it went through the transitions of section 7 with sanitizers on.
 
-When this page and the contract disagree, the contract is right: [the flow](https://github.com/dsprogramming/server-driven-app-contracts/blob/v1.0.0/docs/FLOW.md), [the answers](https://github.com/dsprogramming/server-driven-app-contracts/blob/v1.0.0/docs/ANSWERS.md), and for a question the words leave open, the [reference program](https://github.com/dsprogramming/server-driven-app-contracts/tree/v1.0.0/reference).
+When this page and the contract disagree, the contract is right: [the flow](https://github.com/dsprogramming/server-driven-app-contracts/blob/v0.1.0/docs/FLOW.md), [the answers](https://github.com/dsprogramming/server-driven-app-contracts/blob/v0.1.0/docs/ANSWERS.md), and for a question the words leave open, the [reference program](https://github.com/dsprogramming/server-driven-app-contracts/tree/v0.1.0/reference).
 
 ## 1. Files
 
